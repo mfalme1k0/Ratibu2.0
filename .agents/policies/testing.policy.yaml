@@ -1,0 +1,12 @@
+# Constraints for tasks that run or write tests.
+test_execution:
+  require_specific_test_before_full_suite: true
+  forbid_disabling_tests: true
+  forbid_deleting_assertions: true
+
+coverage:
+  enabled_in_modes: ["ci"]
+  minimum_line_coverage: 0.70
+
+reporting:
+  require_quote_of_summary: true

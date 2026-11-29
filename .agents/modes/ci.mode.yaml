@@ -1,0 +1,16 @@
+name: ci
+description: "Stricter gate; enforces coverage and bans placeholders."
+policies:
+  - "policies/defaults.policy.yaml"
+  - "policies/testing.policy.yaml"
+prompts:
+  - "prompts/system.prompt.md"
+  - "prompts/code-review.prompt.md"
+coverage:
+  enforce: true
+  minimum_line_coverage: 0.70
+bans:
+  - pattern: "TODO|FIXME|XXX"
+    in: "ratibu-backend/src/main/**"
+  - pattern: "System\\.out\\.println"
+    in: "ratibu-backend/src/main/**"

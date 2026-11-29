@@ -1,0 +1,29 @@
+# Default agent policy for Ratibu2.0.
+filesystem:
+  allow_write:
+    - "ratibu-backend/**"
+    - "docs/**"
+    - ".agents/**"
+    - "AGENTS.md"
+  deny_write:
+    - "**/target/**"
+    - "**/.git/**"
+    - "**/node_modules/**"
+
+exec:
+  allow:
+    - "mvn"
+    - "./mvnw"
+    - "git status"
+    - "git diff"
+    - "git log"
+    - "grep"
+    - "rg"
+  deny:
+    - "rm -rf"
+    - "git push --force"
+    - "curl"
+    - "wget"
+
+network:
+  allow: false

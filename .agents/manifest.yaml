@@ -1,0 +1,48 @@
+# .agents/manifest.yaml
+# Canonical capability declaration for AI agents working in Ratibu2.0.
+version: "1.0"
+
+project:
+  name: Ratibu2.0
+  stack:
+    - java: "21"
+    - spring-boot: "3.3.4"
+    - build: "maven"
+    - database: "postgresql (via Flyway migrations)"
+  architecture: "domain-driven-design (vertical slices)"
+
+# Fixed cost, always loaded first.
+entrypoint: "AGENTS.md"
+
+profiles:
+  default:
+    mode: "default"
+    policies:
+      - "policies/defaults.policy.yaml"
+      - "policies/testing.policy.yaml"
+  ci:
+    mode: "ci"
+    policies:
+      - "policies/defaults.policy.yaml"
+      - "policies/testing.policy.yaml"
+
+scopes:
+  - pattern: "ratibu-backend/**"
+    file: "scopes/backend.scope.yaml"
+
+# Skills are loaded lazily, only when their description matches the task.
+skills:
+  - name: "add-aggregate"
+    path: "skills/add-aggregate/SKILL.md"
+  - name: "vertical-slice"
+    path: "skills/vertical-slice/SKILL.md"
+  - name: "run-tests"
+    path: "skills/run-tests/SKILL.md"
+  - name: "quality-gate"
+    path: "skills/quality-gate/SKILL.md"
+
+prompts:
+  system:
+    - "prompts/system.prompt.md"
+  on_review:
+    - "prompts/code-review.prompt.md"

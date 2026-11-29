@@ -1,0 +1,9 @@
+name: default
+description: "Standard development workflow."
+policies:
+  - "policies/defaults.policy.yaml"
+  - "policies/testing.policy.yaml"
+prompts:
+  - "prompts/system.prompt.md"
+coverage:
+  enforce: false

@@ -1,0 +1,16 @@
+# Applies to paths matching `ratibu-backend/**` (see manifest.scopes).
+description: "Backend-specific overrides for the Ratibu2.0 Spring Boot module."
+
+rules:
+  - id: domain-purity
+    description: "Domain layer must not import framework code."
+    check: "grep -RInE 'org\\.springframework|jakarta\\.persistence|javax\\.persistence' ratibu-backend/src/main/java --include='*/domain/*' || true"
+    expect: "no matches"
+  - id: migration-sequence
+    description: "Flyway migrations are sequentially numbered."
+    check: "ls ratibu-backend/src/main/resources/db/migration | sort"
+    expect: "V1..Vn with no gaps"
+  - id: no-println
+    description: "No debug println in production sources."
+    check: "grep -RIn 'System\\.out\\.println' ratibu-backend/src/main/java || true"
+    expect: "no matches"
