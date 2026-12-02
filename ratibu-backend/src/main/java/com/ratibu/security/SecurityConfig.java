@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/businesses/*/services").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/bookings").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/payments").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/expenses").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/businesses/*/workers/*/shops").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
